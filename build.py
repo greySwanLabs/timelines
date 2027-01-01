@@ -48,12 +48,19 @@ pages = {}
 NAV = [('/pathways/', 'Pathways'), ('/timeline/', 'Timeline'), ('/how-we-check/', 'How we check')]
 LISTS = [('/gained/', 'What India gained'), ('/lost/', 'What India lost'), ('/gave/', 'What India gave')]
 LABS = [('https://datalab.affluenceq.com/', 'Datalab'), ('https://www.getintel.in/', 'GetIntel'), ('https://fw.greyswanlabs.com/', 'Frameworks'), ('https://thegreyswan.substack.com/', 'TheGreySwan'), ('https://thecuriosity.substack.com/', 'TheCuriosity')]
-def add(path, title, desc, body, cur=''): pages[path] = dict(title=title, desc=desc, body=body, cur=cur or path, pic=(re.findall(r'/static/covers/[^"]+', body) or ['/static/covers/the-bank-of-bombay-and-the-cotton-bubble.jpg'])[0])
+FAM = [('/' if False else 'https://www.thebizdom.in/', 'Stories'), ('https://timelines.thebizdom.in/', 'Timelines'), ('https://play.thebizdom.in/', 'Play'), ('https://ask.thebizdom.in/', 'Ask'), ('https://www.thebizdom.in/collections/', 'Collections')]
+FAM_FOOT = FAM + [('https://www.thebizdom.in/newsletter/', 'Newsletter'), ('https://www.thebizdom.in/contact/', 'Contact')]
+def add(path, title, desc, body, cur=''):
+    pages[path] = dict(title=title, desc=desc, body=body, cur=cur or path, pic=(re.findall(r'/static/covers/[^"]+', body) or ['/static/covers/the-bank-of-bombay-and-the-cotton-bubble.jpg'])[0])
+def fam_html(items, cur_label):
+    return ''.join(f'<a href="{u}"{" aria-current=page" if t == cur_label else ""}>{t}</a>' for u, t in items)
 def header(cur):
-    a = ''.join(f'<a href="{u}"{" aria-current=page" if u == cur else ""}>{t}</a>' for u, t in NAV) + '<a href="https://www.thebizdom.in/">Read theBizdom ↗</a>'
-    return f'<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="/">Timelines<small>by theBizdom</small></a><nav class="nav" aria-label="Main">{a}</nav><details class="menu"><summary>Menu</summary><div>{a}</div></details></div></header>'
+    sub = ''.join(f'<a href="{u}"{" aria-current=page" if u == cur else ""}>{t}</a>' for u, t in NAV)
+    menu_a = fam_html(FAM, 'Timelines') + sub + '<a href="https://www.thebizdom.in/">Read theBizdom</a>'
+    net_a = fam_html(FAM, 'Timelines')
+    return f'<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap top-bar"><a class="brand" href="/">Timelines<small>by theBizdom</small></a><nav class="net-nav" aria-label="theBizdom network">{net_a}</nav><details class="menu"><summary>Menu</summary><div>{menu_a}</div></details></div><div class="wrap top-sub"><nav class="sub-nav" aria-label="Main">{sub}</nav></div></header>'
 lk = lambda xs, end='': ''.join(f'<a href="{u}">{t}{end}</a>' for u, t in xs)
-FOOT = f'<footer><div class="wrap"><div><strong>TheBizdom</strong><p>Every business was something else first. Stories from Indian business history, from colonial trading houses to this year\'s IPOs.</p><p style="margin-top:10px"><a href="https://www.thebizdom.in/">Read theBizdom</a> · <a href="https://www.thebizdom.in/contact/">Contact and corrections</a></p></div><div><b>Timelines</b><nav aria-label="Timelines">{lk(NAV + LISTS)}</nav><b>Grey Swan Labs</b><nav aria-label="Grey Swan Labs">{lk(LABS, " ↗")}</nav></div></div></footer>'
+FOOT = f'<footer><div class="wrap"><div><strong>theBizdom</strong><p>Every business was something else first. Stories from Indian business history, from colonial trading houses to this year\'s IPOs.</p><p style="margin-top:10px"><a href="https://www.thebizdom.in/">Read theBizdom</a> · <a href="https://www.thebizdom.in/contact/">Contact and corrections</a></p><nav aria-label="theBizdom sites and newsletter">{lk(FAM_FOOT)}</nav></div><div><b>Timelines</b><nav aria-label="Timelines">{lk(NAV + LISTS)}</nav><b>Grey Swan Labs</b><nav aria-label="Grey Swan Labs">{lk(LABS, " ↗")}</nav></div></div></footer>'
 def tag(x): t, c = EFFECT[x['effect_on_india']]; return f'<span class="tag {c}">{t}</span>'
 NAMES = json.load(open(HERE / 'data' / 'source-names.json', encoding='utf-8'))    # a readable name for each outside source
 def host(u):
