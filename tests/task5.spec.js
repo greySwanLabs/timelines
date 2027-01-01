@@ -147,3 +147,19 @@ test('5f and 5g: structured data valid and Ask line present on pages with storie
   const pwJson = [...pwHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
   expect(pwJson.some(s => s['@type'] === 'ItemList' && Array.isArray(s.itemListElement) && s.itemListElement.length > 0)).toBeTruthy();
 });
+
+test('Task 7: numbers pathway links to its collection, others do not', async ({ page, request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const pathUrls = (sitemap.match(/https:\/\/timelines\.thebizdom\.in\/path\/[a-z-]+\//g) || []);
+  expect(pathUrls.length).toBe(17);
+  for (const u of pathUrls) {
+    const html = await (await request.get(new URL(u).pathname)).text();
+    const hasCol = html.includes('href="https://www.thebizdom.in/collections/computing-and-the-digital-turn/"');
+    expect(hasCol, u).toBe(u.includes('/path/numbers/'));
+  }
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/path/numbers/');
+  const link = page.locator('a[href="https://www.thebizdom.in/collections/computing-and-the-digital-turn/"]');
+  await expect(link).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+});

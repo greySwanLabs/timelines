@@ -133,12 +133,13 @@ for i, p in enumerate(PATHS):
         for u in x['posts'][:1]:
             if u not in reads: reads.append(u)
     nx = [PATHS[(i + k) % len(PATHS)] for k in (1, 2, 3, 4)]
+    col_xlink = '<p class="path-col-link"><a href="https://www.thebizdom.in/collections/computing-and-the-digital-turn/" style="color:#0B6F66;font-weight:600;text-decoration:none!important;box-shadow:none!important;border-bottom:0!important;">Explore the Computing &amp; the Digital Turn collection on theBizdom</a></p>' if p['id'] == 'numbers' else ''
     il_items = []
     for k, (x, l) in enumerate(p['st'], 1):
         u = f'{SITE}/{x["event_id"]}/' if x['own'] else f'{SITE}/path/{p["id"]}/#s{k}'
         il_items.append({'@type': 'ListItem', 'position': k, 'name': x['world_event'], 'url': u})
     il_ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': p['t'], 'description': p['q'], 'numberOfItems': len(il_items), 'itemListElement': il_items}
-    add(f'/path/{p["id"]}/', f'{p["t"]} | Timelines', f'{p["q"]} {len(p["st"])} events, from {p["st"][0][0]["world_date"]} to {p["st"][-1][0]["world_date"]}.', f"""<div class="wrap head"><h1>{e(p["t"])}</h1><p class="lead">{e(p["q"])}</p><nav aria-label="Steps in this pathway"><ol class="map">{m}</ol></nav></div><div class="wrap" style="padding-bottom:56px"><ol class="walk">{o}</ol></div>
+    add(f'/path/{p["id"]}/', f'{p["t"]} | Timelines', f'{p["q"]} {len(p["st"])} events, from {p["st"][0][0]["world_date"]} to {p["st"][-1][0]["world_date"]}.', f"""<div class="wrap head"><h1>{e(p["t"])}</h1><p class="lead">{e(p["q"])}</p>{col_xlink}<nav aria-label="Steps in this pathway"><ol class="map">{m}</ol></nav></div><div class="wrap" style="padding-bottom:56px"><ol class="walk">{o}</ol></div>
 <div class="band deep"><div class="wrap ask"><div><p class="k">Now you decide</p><p class="q">{e(p["q"])}</p></div><button class="btn copy" type="button" data-url="{SITE}/path/{p["id"]}/" hidden>Copy link</button></div></div>
 {f'<div class="band white"><div class="wrap"><h2>Read more on theBizdom</h2><div class="reads">{"".join(map(story, reads[:6]))}</div></div></div>' if reads else ''}
 <div class="band"><div class="wrap"><h2>Take another pathway</h2>{index(nx)}</div></div>""", '/pathways/', [il_ld])
