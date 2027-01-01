@@ -3,7 +3,7 @@
 Run: python3 build.py   Output: dist/ (upload the folder as it is)."""
 import csv, html, json, re, shutil
 from pathlib import Path
-from urllib.parse import urlparse, unquote
+from urllib.parse import urlparse, unquote, quote
 
 SHOW_UNSOURCED = False    # every effect on the site has a link. True also shows the ones marked "Source needed"
 SITE = 'https://timelines.thebizdom.in'
@@ -20,6 +20,8 @@ slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 # ---------- load and check ----------
 EV = rd('timelines-final-events.csv'); PW = rd('timelines-final-pathways.csv')
 POST = json.load(open(HERE / 'data' / 'posts.json', encoding='utf-8'))
+EXTRA_LINKS = json.loads((HERE / 'data' / 'extra-story-links.json').read_text(encoding='utf-8')) if (HERE / 'data' / 'extra-story-links.json').exists() else {}
+AUTO_LINKS = json.loads((HERE / 'data' / 'story-event-links.json').read_text(encoding='utf-8')) if (HERE / 'data' / 'story-event-links.json').exists() else {}
 by = {}
 for x in EV:
     assert x['event_id'] not in by, 'repeated event_id ' + x['event_id']
@@ -27,6 +29,8 @@ for x in EV:
     x['y'] = int(x['sort_year'])
     assert not x['india_first_year'] or int(x['india_first_year']) >= x['y'], 'India date before world date: ' + x['event_id']
     x['own'] = x['own_page'] == 'Yes'; x['src'] = split(x['sources']); x['posts'] = split(x['bizdom_posts'])
+    for u in EXTRA_LINKS.get(x['event_id'], []) + AUTO_LINKS.get(x['event_id'], []):
+        if u not in x['posts'] and u in POST: x['posts'].append(u)
     for p in x['posts']: assert p in POST, 'no title for post ' + p
     for n in ('first', 'second', 'third'):
         assert bool(x[n + '_read']) == (x[n + '_evidence'] in ('Source opened', 'theBizdom post')), 'link and evidence do not match: ' + x['event_id']
@@ -50,8 +54,8 @@ LISTS = [('/gained/', 'What India gained'), ('/lost/', 'What India lost'), ('/ga
 LABS = [('https://datalab.affluenceq.com/', 'Datalab'), ('https://www.getintel.in/', 'GetIntel'), ('https://fw.greyswanlabs.com/', 'Frameworks'), ('https://thegreyswan.substack.com/', 'TheGreySwan'), ('https://thecuriosity.substack.com/', 'TheCuriosity')]
 FAM = [('/' if False else 'https://www.thebizdom.in/', 'Stories'), ('https://timelines.thebizdom.in/', 'Timelines'), ('https://play.thebizdom.in/', 'Play'), ('https://ask.thebizdom.in/', 'Ask'), ('https://www.thebizdom.in/collections/', 'Collections')]
 FAM_FOOT = FAM + [('https://www.thebizdom.in/newsletter/', 'Newsletter'), ('https://www.thebizdom.in/contact/', 'Contact')]
-def add(path, title, desc, body, cur=''):
-    pages[path] = dict(title=title, desc=desc, body=body, cur=cur or path, pic=(re.findall(r'/static/covers/[^"]+', body) or ['/static/covers/the-bank-of-bombay-and-the-cotton-bubble.jpg'])[0])
+def add(path, title, desc, body, cur='', ld=None):
+    pages[path] = dict(title=title, desc=desc, body=body, cur=cur or path, pic=(re.findall(r'/static/covers/[^"]+', body) or ['/static/covers/the-bank-of-bombay-and-the-cotton-bubble.jpg'])[0], ld=ld)
 def fam_html(items, cur_label):
     return ''.join(f'<a href="{u}"{" aria-current=page" if t == cur_label else ""}>{t}</a>' for u, t in items)
 def header(cur):
@@ -91,7 +95,7 @@ def spine(x):
 def more(x):
     r = x['steps'][1:]
     if not r: return ''
-    return f'<details class="more"><summary>{len(r)} more step{"s" if len(r) > 1 else ""}</summary><ol class="mini">' + ''.join(f'<li><b>{name(x, n)}</b><p>{e(t)}</p>{proof(x, n)}</li>' for n, t, l, ev in r) + '</ol></details>'
+    return f'<details class="more"><summary><span class="more-closed">{len(r)} more step{"s" if len(r) > 1 else ""}</span><span class="more-open">Show fewer steps</span></summary><ol class="mini">' + ''.join(f'<li><b>{name(x, n)}</b><p>{e(t)}</p>{proof(x, n)}</li>' for n, t, l, ev in r) + '</ol></details>'
 def dots(p):
     ys = [s[0]['y'] for s in p['st']]; a, b = min(ys), max(ys); w = max(1, b - a)
     c = ''.join(f'<circle cx="{7 + 386 * (y - a) / w:.1f}" cy="8" r="5"/>' for y in ys)
@@ -100,7 +104,7 @@ def cover(u, alt=''): return f'<img src="/static/covers/{POST[u]["cover"]}" alt=
 def index(ps): return '<div class="index">' + ''.join(f'<div><a href="/path/{p["id"]}/"><h3>{e(p["t"])}</h3><span>{yr(p["st"][0][0]["y"])} to {yr(p["st"][-1][0]["y"])}</span><p>{e(p["q"])}</p><span>{len(p["st"])} events</span></a></div>' for p in ps) + '</div>'
 def story(u):
     p = POST[u]; return f'<a class="story" href="{e(u)}">{cover(u)}<div><h3>{e(p["title"])}</h3><p>{e(re.sub(r"\s*[—–]\s*", ", ", p["desc"]))}</p><span>{p["mins"]} min read on theBizdom</span></div></a>'
-def row(x): return f'<article class="row" data-t="{slug(x["theme"])}" data-f="{slug(x["effect_on_india"])}" data-more="{e(x["theme"])}"><p class="when">{e(x["world_date"])}</p><h3>{title(x)}</h3><div class="mid">{line(x["first_link"])}</div><div><p>{e(x["first_effect"])}</p>{proof(x, "first")}{tag(x)}{more(x)}</div></article>'
+def row(x): return f'<article class="row" id="{x["event_id"]}" data-t="{slug(x["theme"])}" data-f="{slug(x["effect_on_india"])}" data-more="{e(x["theme"])}"><p class="when">{e(x["world_date"])}</p><h3>{title(x)}</h3><div class="mid">{line(x["first_link"])}</div><div><p>{e(x["first_effect"])}</p>{proof(x, "first")}{tag(x)}{more(x)}</div></article>'
 
 # ---------- home ----------
 hero = by['1861-american-civil-war-cuts-off']
@@ -129,19 +133,32 @@ for i, p in enumerate(PATHS):
         for u in x['posts'][:1]:
             if u not in reads: reads.append(u)
     nx = [PATHS[(i + k) % len(PATHS)] for k in (1, 2, 3, 4)]
+    il_items = []
+    for k, (x, l) in enumerate(p['st'], 1):
+        u = f'{SITE}/{x["event_id"]}/' if x['own'] else f'{SITE}/path/{p["id"]}/#s{k}'
+        il_items.append({'@type': 'ListItem', 'position': k, 'name': x['world_event'], 'url': u})
+    il_ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': p['t'], 'description': p['q'], 'numberOfItems': len(il_items), 'itemListElement': il_items}
     add(f'/path/{p["id"]}/', f'{p["t"]} | Timelines', f'{p["q"]} {len(p["st"])} events, from {p["st"][0][0]["world_date"]} to {p["st"][-1][0]["world_date"]}.', f"""<div class="wrap head"><h1>{e(p["t"])}</h1><p class="lead">{e(p["q"])}</p><nav aria-label="Steps in this pathway"><ol class="map">{m}</ol></nav></div><div class="wrap" style="padding-bottom:56px"><ol class="walk">{o}</ol></div>
 <div class="band deep"><div class="wrap ask"><div><p class="k">Now you decide</p><p class="q">{e(p["q"])}</p></div><button class="btn copy" type="button" data-url="{SITE}/path/{p["id"]}/" hidden>Copy link</button></div></div>
 {f'<div class="band white"><div class="wrap"><h2>Read more on theBizdom</h2><div class="reads">{"".join(map(story, reads[:6]))}</div></div></div>' if reads else ''}
-<div class="band"><div class="wrap"><h2>Take another pathway</h2>{index(nx)}</div></div>""", '/pathways/')
+<div class="band"><div class="wrap"><h2>Take another pathway</h2>{index(nx)}</div></div>""", '/pathways/', [il_ld])
 
 # ---------- timeline and shared lists ----------
 themes = sorted({x['theme'] for x in EV})
 def eras(xs): return ''.join(f'<section class="era" id="{slug(r)}"><h2>{r}</h2>{"".join(row(x) for x in xs if x["era"] == r)}</section>' for r in ERAS if any(x['era'] == r for x in xs))
+def timeline_eras(xs):
+    groups = [(r, [x for x in xs if x['era'] == r]) for r in ERAS]
+    groups = [(r, rows) for r, rows in groups if rows]
+    out = ''
+    for i, (r, rows) in enumerate(groups):
+        cnt = f'{len(rows)} event{"s" if len(rows) != 1 else ""}'
+        out += f'<details class="era" id="{slug(r)}"{" open" if i == 0 else ""}><summary><span class="era-title" role="heading" aria-level="2">{e(r)}</span> <span class="era-count">{cnt}</span></summary><div class="era-rows">{"".join(row(x) for x in rows)}</div></details>'
+    return out
 chip = lambda v, t, k, on='': f'<label class="chip"><input type="radio" name="india" value="{v}"{on}><span>{t} <b>{k}</b></span></label>'
-chips = chip('', 'All', len(EV), ' checked') + ''.join(chip(slug(k), EFFECT[k][0], n(k)) for k in ('Gained', 'Lost', 'Mixed', 'India was the source'))
+chips = chip('', 'All', len(EV), ' checked') + ''.join(chip(slug(k), EFFECT[k][0], n(k)) for k in ('Gained', 'Lost', 'Mixed', 'India was the source', 'Unclear'))
 add('/timeline/', f'Timeline: {len(EV)} world events and what they did to India', 'The full list, oldest first, with the first effect on India beside each event.', f"""<div class="wrap head" style="padding-bottom:8px"><h1>Timeline</h1><p class="lead">The world on one side, India on the other. Oldest first.</p>
-<form class="filters" hidden><fieldset><legend>For India</legend>{chips}</fieldset><label class="lab">Search<input name="q" type="search" placeholder="Cotton, Bombay, patent"></label><label class="lab">Subject<select name="subject"><option value="">All subjects</option>{"".join(f'<option value="{slug(t)}">{e(t)}</option>' for t in themes)}</select></label></form><div class="under"><p class="count" role="status"></p>{KEY}</div></div>
-<nav class="jump" aria-label="Periods"><div class="wrap">{"".join(f'<a href="#{slug(r)}">{r}</a>' for r in ERAS)}</div></nav><div class="wrap" style="padding-bottom:70px">{eras(EV)}</div>""")
+<form class="filters" hidden><fieldset><legend>For India</legend>{chips}</fieldset><label class="lab">Search<input name="q" type="search" placeholder="Cotton, Bombay, patent"></label><label class="lab">Subject<select name="subject"><option value="">All subjects</option>{"".join(f'<option value="{slug(t)}">{e(t)}</option>' for t in themes)}</select></label></form><div class="under"><div class="count-box"><p class="count" role="status"></p><button class="open-all" type="button" hidden>Open all</button></div>{KEY}</div></div>
+<nav class="jump" aria-label="Periods"><div class="wrap">{"".join(f'<a href="#{slug(r)}" data-era="{slug(r)}">{r}</a>' for r in ERAS if any(x['era'] == r for x in EV))}</div></nav><div class="wrap eras-wrap" style="padding-bottom:70px">{timeline_eras(EV)}</div>""")
 for path, k, h, d in [('/gained/', 'Gained', 'What India gained', 'Events where the record shows a gain and no matching loss.'), ('/lost/', 'Lost', 'What India lost', 'Events where the record shows a loss and no matching gain.'), ('/gave/', 'India was the source', 'What India gave the world', 'Things that began in India and changed life elsewhere.')]:
     xs = [x for x in EV if x['effect_on_india'] == k]
     add(path, f'{h} | Timelines', d, f'<div class="wrap head" style="padding-bottom:0"><h1>{h}</h1><p class="lead">{d}</p><p class="meta"><a href="/timeline/">See all {len(EV)} events</a></p></div><div class="wrap" style="padding-bottom:70px">{eras(xs)}</div>', '/timeline/')
@@ -162,11 +179,21 @@ for i, x in enumerate(OWN):
         ways += f'<li><div><h3><a href="/path/{p["id"]}/">{e(p["t"])}</a></h3><p>{e(p["q"])}</p></div>{b}</li>'
     pn = ''.join(f'<a href="/{z["event_id"]}/"><span>{lab}, {e(z["world_date"])}</span>{e(z["world_event"])}</a>' for lab, z in (('Earlier', OWN[i-1] if i else None), ('Later', OWN[i+1] if i + 1 < len(OWN) else None)) if z)
     first = f'<div class="lead-story">{story(x["posts"][0])}</div>' if x['posts'] else ''
+    ev_url = f'{SITE}/{x["event_id"]}/'
+    art_ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': x['world_event'], 'description': x['first_effect'], 'url': ev_url, 'mainEntityOfPage': {'@type': 'WebPage', '@id': ev_url}, 'author': {'@type': 'Organization', 'name': 'theBizdom', 'url': 'https://www.thebizdom.in/'}, 'publisher': {'@type': 'Organization', 'name': 'theBizdom', 'url': 'https://www.thebizdom.in/'}}
+    first_cover = POST[x['posts'][0]].get('cover') if x['posts'] else ''
+    if first_cover: art_ld['image'] = f'{SITE}/static/covers/{first_cover}'
+    crumb_ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Timelines', 'item': SITE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Timeline', 'item': SITE + '/timeline/'},
+        {'@type': 'ListItem', 'position': 3, 'name': x['world_event'], 'item': ev_url}]}
+    ask_href = 'https://ask.thebizdom.in/?q=' + quote('What does theBizdom say about ' + x['world_event'] + '?', safe='')
+    ask_line = f'<div class="wrap ask-end"><p><a href="{e(ask_href)}">Ask about this event</a></p></div>' if x['posts'] else ''
     add(f'/{x["event_id"]}/', f'{x["world_event"]}: what it did to India', x['first_effect'], f"""<div class="wrap head"><h1>{e(x["world_event"])}</h1><p class="meta"><span>{e(x["world_date"])}</span><span>{e(x["theme"])}</span>{tag(x)}</p></div>
 <div class="wrap cols"><div>{spine(x)}{ORDERS}{KEY}</div><aside class="side">{first}<dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in facts)}</dl><p><a href="/how-we-check/">What the lines mean</a></p></aside></div>
 {f'<div class="band white"><div class="wrap"><h2>More on theBizdom</h2><div class="reads">{"".join(map(story, x["posts"][1:4]))}</div></div></div>' if len(x["posts"]) > 1 else ''}
 {f'<div class="band"><div class="wrap"><h2>Where this leads</h2><ol class="ways">{ways}</ol></div></div>' if ways else ''}
-<div class="wrap"><nav class="pn" aria-label="Events in time order">{pn}</nav></div>""", '/timeline/')
+<div class="wrap"><nav class="pn" aria-label="Events in time order">{pn}</nav></div>{ask_line}""", '/timeline/', [art_ld, crumb_ld])
 
 # ---------- how we check ----------
 add('/how-we-check/', 'How we check | Timelines', 'What gets in, and how to read the lines.', f"""<div class="wrap head" style="padding-bottom:10px"><h1>How we check</h1><p class="lead">"After" is not "because of". The further an effect is from its event, the harder it is to prove, so each one is shown with its own line.</p></div><div class="wrap"><div class="prose">
@@ -178,10 +205,13 @@ add('/how-we-check/', 'How we check | Timelines', 'What gets in, and how to read
 <h2>No forecasts</h2><p>This site says what happened. It does not say what will happen next, and it does not answer the questions at the end of each pathway.</p></div></div>""")
 
 # ---------- write ----------
+def ld_tags(p):
+    blocks = p.get('ld') or []
+    return ''.join('<script type="application/ld+json">' + json.dumps(b, ensure_ascii=False).replace('</', '<\\/') + '</script>' for b in blocks)
 def document(path, p):
     d = e(re.sub(r'(.{150}\S*).*', r'\1', p['desc']))
     analytics = '''<script async src="https://www.googletagmanager.com/gtag/js?id=G-VLDC5J7T75"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-VLDC5J7T75');</script>'''
-    return f'<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(p["title"])}</title><meta name="description" content="{d}"><link rel="canonical" href="{SITE}{path}"><meta name="theme-color" content="#163936"><meta property="og:type" content="website"><meta property="og:title" content="{e(p["title"])}"><meta property="og:description" content="{d}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}{p["pic"]}"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/static/site.css">{analytics}</head><body>{header(p["cur"])}<main id="main">{p["body"]}</main>{FOOT}<script src="/static/site.js" defer></script></body></html>'
+    return f'<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(p["title"])}</title><meta name="description" content="{d}"><link rel="canonical" href="{SITE}{path}"><meta name="theme-color" content="#163936"><meta property="og:type" content="website"><meta property="og:title" content="{e(p["title"])}"><meta property="og:description" content="{d}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}{p["pic"]}"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/static/site.css">{ld_tags(p)}{analytics}</head><body>{header(p["cur"])}<main id="main">{p["body"]}</main>{FOOT}<script src="/static/site.js" defer></script></body></html>'
 if __name__ == '__main__':
     for p in pages.values():
         for u in re.findall(r'href="(/[^"#?]*)', p['body']): assert u in pages, 'broken link ' + u
