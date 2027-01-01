@@ -17,7 +17,7 @@ h3{font-weight:700;line-height:1.25}
 .skip{position:absolute;left:0;top:-60px;background:#fff;padding:10px 16px;z-index:60}.skip:focus{top:0}
 .lead{font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.45;color:var(--soft);max-width:33em;margin-top:18px}
 /* header */
-.top{background:var(--teal);color:#fff}.top .wrap{display:flex;align-items:center;height:52px;gap:28px}.top a{color:#fff;text-decoration:none}
+.top{background:var(--teal);color:#fff}.top .top-bar{display:flex;align-items:center;min-height:56px;gap:20px}.top a{color:#fff;text-decoration:none;box-shadow:none}
 .brand{font-weight:600;font-size:22px}.brand small{font-size:15px;font-weight:400;color:#C4DAD5;margin-left:6px}
 .nav{margin-left:auto;display:flex;gap:30px;font-size:17px}.nav a{padding:12px 0;border-bottom:3px solid transparent;line-height:25px}.nav a:hover,.nav a[aria-current]{border-color:var(--mint)}
 .menu{display:none;margin-left:auto;position:relative}.menu summary{list-style:none;cursor:pointer;padding:12px 0}.menu summary::-webkit-details-marker{display:none}
@@ -100,3 +100,17 @@ footer{background:var(--teal);color:#D5E4E0;font-size:17px;padding:44px 0}footer
 
 .orders{margin:18px 0 0;max-width:62ch;font-size:16px;line-height:1.5;color:var(--soft)}.orders b{color:#163936}
 .orders+.key{margin-top:20px}
+
+
+.top-bar .net-nav{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:16px;font-weight:600;flex-wrap:nowrap}
+.top-bar .net-nav a{padding:8px 12px;min-height:42px;display:inline-flex;align-items:center;border-radius:6px;white-space:nowrap}
+.top-bar .net-nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.top-bar .net-nav a[aria-current]{background:rgba(142,216,204,.2);color:#fff;border-bottom:0}
+.top-sub{border-top:1px solid rgba(255,255,255,.14)}
+.top-sub .sub-nav{display:flex;align-items:center;gap:26px;font-size:16px;font-weight:600}
+.top-sub .sub-nav a{padding:8px 0;min-height:40px;display:inline-flex;align-items:center}
+.top-sub .sub-nav a:hover,.top-sub .sub-nav a[aria-current]{color:var(--mint)}
+.top .menu div{top:58px}
+.top .menu div a{min-height:44px;display:flex;align-items:center}
+@media(min-width:1024px){.top .net-nav{display:flex!important}.top .top-sub{display:block!important}.top .menu{display:none!important}}
+@media(max-width:1023px){.top .net-nav{display:none!important}.top .top-sub{display:none!important}.top .menu{display:block!important;margin-left:auto}}
