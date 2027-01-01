@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite dist --host 0.0.0.0",
     "build": "python build.py",
-    "preview": "vite dist --host 0.0.0.0"
+    "preview": "vite dist --host 0.0.0.0",
+    "test": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
