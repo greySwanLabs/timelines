@@ -1,0 +1,15 @@
+{
+  "name": "timelines-thebizdom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static timelines site for timelines.thebizdom.in",
+  "scripts": {
+    "dev": "vite dist --host 0.0.0.0",
+    "build": "python build.py",
+    "preview": "vite dist --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "vite": "^7.3.1"
+  }
+}

@@ -1,0 +1,166 @@
+﻿pathway_id,pathway_title,question,step,event_id,world_date,step_line
+cotton,"How India went from selling cloth to the world to selling raw cotton, and back",Who decides which country makes the cloth?,1,1700-britain-bans-most-printed-indian,1700 and 1721,A ban on Indian cloth in Britain
+cotton,"How India went from selling cloth to the world to selling raw cotton, and back",Who decides which country makes the cloth?,2,1764-britain-mechanises-cotton-spinning-weaving,1764 to 1785,Machines that copy it
+cotton,"How India went from selling cloth to the world to selling raw cotton, and back",Who decides which country makes the cloth?,3,1793-eli-whitney-builds-cotton-gin,1793,A cheap supply of American cotton
+cotton,"How India went from selling cloth to the world to selling raw cotton, and back",Who decides which country makes the cloth?,4,1813-parliament-ends-east-india-company,1813,Indian ports opened to British goods
+cotton,"How India went from selling cloth to the world to selling raw cotton, and back",Who decides which country makes the cloth?,5,1825-britain-opens-steam-railways,1825 to 1830,Railways that bring raw cotton to the sea
+cotton,"How India went from selling cloth to the world to selling raw cotton, and back",Who decides which country makes the cloth?,6,1833-britain-sets-up-factory-inspectors,1833,Factory rules that reach Bombay half a century later
+cotton,"How India went from selling cloth to the world to selling raw cotton, and back",Who decides which country makes the cloth?,7,1843-britain-lets-textile-machines-be,1843,Machines that India can buy
+cotton,"How India went from selling cloth to the world to selling raw cotton, and back",Who decides which country makes the cloth?,8,1861-american-civil-war-cuts-off,1861 to 1865,A war that makes Indian cotton scarce and dear
+cotton,"How India went from selling cloth to the world to selling raw cotton, and back",Who decides which country makes the cloth?,9,1869-suez-canal-opens,17 November 1869,A canal that ties Bombay to Europe
+cotton,"How India went from selling cloth to the world to selling raw cotton, and back",Who decides which country makes the cloth?,10,1932-countries-raise-tariffs-british-empire,1930 to 1932,"Tariffs that shelter Indian industry, sugar first"
+cotton,"How India went from selling cloth to the world to selling raw cotton, and back",Who decides which country makes the cloth?,11,1935-dupont-laboratory-makes-nylon,1935,A man-made fibre that changes what India wears
+cotton,"How India went from selling cloth to the world to selling raw cotton, and back",Who decides which country makes the cloth?,12,1974-rich-countries-put-quotas-clothing,1974,Quotas that share out the world's clothing trade
+cotton,"How India went from selling cloth to the world to selling raw cotton, and back",Who decides which country makes the cloth?,13,1983-genetically-engineered-plant-made,1983,Seed that changes the field
+cotton,"How India went from selling cloth to the world to selling raw cotton, and back",Who decides which country makes the cloth?,14,2025-united-states-raises-tariffs-most,2025,Tariffs that hit clothing again
+numbers,From zero to the QR code,"What did India give to computing, and what did it have to buy back?",1,628-brahmagupta-sets-out-rules-calculating,628,Rules for zero
+numbers,From zero to the QR code,"What did India give to computing, and what did it have to buy back?",2,1202-fibonacci-liber-abaci-teaches-italian,1202,Indian numerals in Italian shops
+numbers,From zero to the QR code,"What did India give to computing, and what did it have to buy back?",3,1494-luca-pacioli-prints-double-entry-bookkeeping,1494,Account books built on them
+numbers,From zero to the QR code,"What did India give to computing, and what did it have to buy back?",4,1947-bell-labs-builds-transistor,December 1947,A switch small enough to count with
+numbers,From zero to the QR code,"What did India give to computing, and what did it have to buy back?",5,1951-mainframe-computers-go-sale-ibm,1951 to 1964,Computers for hire and the gap IBM leaves
+numbers,From zero to the QR code,"What did India give to computing, and what did it have to buy back?",6,1959-integrated-circuit-invented,1958 to 1959,Circuits on a chip
+numbers,From zero to the QR code,"What did India give to computing, and what did it have to buy back?",7,1981-ibm-launches-personal-computer,1981,A computer on the desk
+numbers,From zero to the QR code,"What did India give to computing, and what did it have to buy back?",8,1983-internet-gets-common-language,1 January 1983,Networks that speak one language
+numbers,From zero to the QR code,"What did India give to computing, and what did it have to buy back?",9,1987-european-countries-agree-gsm-mobile,1987,A phone in every hand
+numbers,From zero to the QR code,"What did India give to computing, and what did it have to buy back?",10,1994-denso-wave-invents-qr-code,1994,A printed square
+numbers,From zero to the QR code,"What did India give to computing, and what did it have to buy back?",11,1996-world-repairs-computers-year-2000,1996 to 1999,A repair job that builds an industry
+numbers,From zero to the QR code,"What did India give to computing, and what did it have to buy back?",12,2007-iphone-android-put-computer-hand,2007 to 2008,A shop that takes payment on it
+oil,India and the price of a barrel,Why does a decision made far away reach an Indian kitchen?,1,1859-edwin-drake-strikes-oil-pennsylvania,1859,A well in Pennsylvania
+oil,India and the price of a barrel,Why does a decision made far away reach an Indian kitchen?,2,1888-motor-car-pneumatic-tyre-appear,1885 to 1888,Engines that need fuel
+oil,India and the price of a barrel,Why does a decision made far away reach an Indian kitchen?,3,1960-five-oil-producers-found-opec,1960,Producers who join hands
+oil,India and the price of a barrel,Why does a decision made far away reach an Indian kitchen?,4,1973-arab-producers-cut-oil-supplies,October 1973,A cut in supply
+oil,India and the price of a barrel,Why does a decision made far away reach an Indian kitchen?,5,1979-iranian-revolution-sets-off-second,1979,A revolution
+oil,India and the price of a barrel,Why does a decision made far away reach an Indian kitchen?,6,1990-iraq-invades-kuwait,August 1990,A war in the Gulf
+oil,India and the price of a barrel,Why does a decision made far away reach an Indian kitchen?,7,2022-russia-invades-ukraine,February 2022,Cheap oil with a price attached
+oil,India and the price of a barrel,Why does a decision made far away reach an Indian kitchen?,8,2026-war-iran-closes-strait-hormuz,February 2026,A strait that closes
+medicine,How India became a maker of medicines,Should a life-saving medicine belong to its inventor?,1,1796-edward-jenner-tests-smallpox-vaccine,1796,A vaccine carried from arm to arm
+medicine,How India became a maker of medicines,Should a life-saving medicine belong to its inventor?,2,1892-cholera-vaccine-made-paris,1892,A laboratory in Bombay
+medicine,How India became a maker of medicines,Should a life-saving medicine belong to its inventor?,3,1921-insulin-isolated-toronto,1921,A hormone that saves lives at a price
+medicine,How India became a maker of medicines,Should a life-saving medicine belong to its inventor?,4,1928-alexander-fleming-notices-penicillin,1928,A state factory for antibiotics
+medicine,How India became a maker of medicines,Should a life-saving medicine belong to its inventor?,5,1980-gene-engineered-life-can-be,1980 to 1982,Life made in a laboratory
+medicine,How India became a maker of medicines,Should a life-saving medicine belong to its inventor?,6,1984-americas-hatch-waxman-act-opens,1984,An American law for copies
+medicine,How India became a maker of medicines,Should a life-saving medicine belong to its inventor?,7,1995-world-trade-organization,1 January 1995,World rules on patents
+medicine,How India became a maker of medicines,Should a life-saving medicine belong to its inventor?,8,2001-aids-epidemic-meets-high-drug,2001,A price that breaks
+medicine,How India became a maker of medicines,Should a life-saving medicine belong to its inventor?,9,2020-covid-19-becomes-pandemic,March 2020,A vaccine for the world
+medicine,How India became a maker of medicines,Should a life-saving medicine belong to its inventor?,10,2026-patent-semaglutide-expires-india,March 2026,A patent that ends
+money,"Silver, gold and the rupee",Who sets the value of the money in your pocket?,1,bce600-lydia-issues-first-struck-coins,c. 600 BCE,Coins with a stamp
+money,"Silver, gold and the rupee",Who sets the value of the money in your pocket?,2,1024-song-china-issues-paper-money,1024,Tokens nobody trusts
+money,"Silver, gold and the rupee",Who sets the value of the money in your pocket?,3,1545-silver-found-at-potosi,1545,Silver from America
+money,"Silver, gold and the rupee",Who sets the value of the money in your pocket?,4,1844-britain-bank-charter-act-limits-notes,1844,Notes only the state can print
+money,"Silver, gold and the rupee",Who sets the value of the money in your pocket?,5,1873-germany-united-states-move-away,1873,Silver that loses its value
+money,"Silver, gold and the rupee",Who sets the value of the money in your pocket?,6,1920-bank-note-standards-post-war,1920,A quarrel over the rate
+money,"Silver, gold and the rupee",Who sets the value of the money in your pocket?,7,1931-britain-leaves-gold-standard,21 September 1931,Gold leaving the villages
+money,"Silver, gold and the rupee",Who sets the value of the money in your pocket?,8,1944-bretton-woods-creates-imf-world,July 1944,New banks for the world
+money,"Silver, gold and the rupee",Who sets the value of the money in your pocket?,9,1971-united-states-ends-dollar-link,August 1971,A dollar without gold
+money,"Silver, gold and the rupee",Who sets the value of the money in your pocket?,10,1990-iraq-invades-kuwait,August 1990,India's gold in pledge
+money,"Silver, gold and the rupee",Who sets the value of the money in your pocket?,11,2013-federal-reserve-hints-at-ending,May 2013,A hint from Washington
+company,"The company that became a government, and what companies learned after",When does a business become too powerful?,1,1600-english-east-india-company-receives,1600,A charter
+company,"The company that became a government, and what companies learned after",When does a business become too powerful?,2,1602-dutch-east-india-company-sells,1602,Shares for the public
+company,"The company that became a government, and what companies learned after",When does a business become too powerful?,3,1623-amboyna-turns-english-towards-india,9 March 1623,A quarrel over spices
+company,"The company that became a government, and what companies learned after",When does a business become too powerful?,4,1746-war-austrian-succession-madras,September 1746,Soldiers for hire
+company,"The company that became a government, and what companies learned after",When does a business become too powerful?,5,1756-seven-years-war-spreads-europe,1756,A war that brings land and taxes
+company,"The company that became a government, and what companies learned after",When does a business become too powerful?,6,1773-boston-tea-party,1773,A rescue that angers Boston
+company,"The company that became a government, and what companies learned after",When does a business become too powerful?,7,1776-adam-smith-publishes-wealth-of-nations,March 1776,A book against monopoly
+company,"The company that became a government, and what companies learned after",When does a business become too powerful?,8,1784-britain-puts-company-under-board,13 August 1784,A government board above the directors
+company,"The company that became a government, and what companies learned after",When does a business become too powerful?,9,1813-parliament-ends-east-india-company,1813,An open door for private traders
+company,"The company that became a government, and what companies learned after",When does a business become too powerful?,10,1855-britain-allows-limited-liability-companies,1855 to 1856,A law that limits loss
+company,"The company that became a government, and what companies learned after",When does a business become too powerful?,11,1861-american-civil-war-cuts-off,1861 to 1865,A share mania
+company,"The company that became a government, and what companies learned after",When does a business become too powerful?,12,1933-united-states-creates-securities-regulator,1933 to 1934,A regulator
+company,"The company that became a government, and what companies learned after",When does a business become too powerful?,13,1973-black-scholes-prices-options,May 1973,Trading in risk itself
+company,"The company that became a government, and what companies learned after",When does a business become too powerful?,14,2001-enron-collapses,2 December 2001,A collapse that reaches Maharashtra
+voices,"Print, song, film and the phone in your hand",Who gets to speak to all of India?,1,1455-gutenberg-prints-movable-type-mainz,c. 1455,Movable type
+voices,"Print, song, film and the phone in your hand",Who gets to speak to all of India?,2,1616-denmark-charters-east-india-company,1616,Tamil in print
+voices,"Print, song, film and the phone in your hand",Who gets to speak to all of India?,3,1841-volney-palmer-opens-advertising-agency,1841,Space sold in newspapers
+voices,"Print, song, film and the phone in your hand",Who gets to speak to all of India?,4,1877-edison-records-sound,1877,A voice on a disc
+voices,"Print, song, film and the phone in your hand",Who gets to speak to all of India?,5,1895-lumiere-brothers-show-moving-pictures,1895,Pictures that move
+voices,"Print, song, film and the phone in your hand",Who gets to speak to all of India?,6,1906-radio-broadcasting-begins,1906 to 1922,A voice in the air
+voices,"Print, song, film and the phone in your hand",Who gets to speak to all of India?,7,1927-jazz-singer-brings-talking-films,October 1927,Films that talk
+voices,"Print, song, film and the phone in your hand",Who gets to speak to all of India?,8,1936-regular-electronic-television-begins-london,1936,A screen at home
+voices,"Print, song, film and the phone in your hand",Who gets to speak to all of India?,9,1962-philips-introduces-compact-cassette,1962 to 1963,Music anyone can copy
+voices,"Print, song, film and the phone in your hand",Who gets to speak to all of India?,10,1980-cnn-starts-round-clock-news,June 1980,News without the state
+voices,"Print, song, film and the phone in your hand",Who gets to speak to all of India?,11,1999-napster-lets-people-swap-songs,June 1999,Songs without a shop
+voices,"Print, song, film and the phone in your hand",Who gets to speak to all of India?,12,2005-youtube-launches,February 2005,A studio in every phone
+people,Why Indians live everywhere,"When people move, who gains: the place they leave or the place they reach?",1,1834-britain-abolishes-slavery-colonies,1834,Workers for the sugar islands
+people,Why Indians live everywhere,"When people move, who gains: the place they leave or the place they reach?",2,1924-united-states-closes-itself-most,1917 to 1924,A door that shuts
+people,Why Indians live everywhere,"When people move, who gains: the place they leave or the place they reach?",3,1942-japan-takes-rangoon,March 1942,A flight from Burma
+people,Why Indians live everywhere,"When people move, who gains: the place they leave or the place they reach?",4,1964-burma-nationalises-private-business,1962 to 1964,A second flight from Burma
+people,Why Indians live everywhere,"When people move, who gains: the place they leave or the place they reach?",5,1965-united-states-ends-national-origin,1965,A door that opens
+people,Why Indians live everywhere,"When people move, who gains: the place they leave or the place they reach?",6,1972-idi-amin-expels-asians-uganda,August 1972,Ninety days to leave Uganda
+people,Why Indians live everywhere,"When people move, who gains: the place they leave or the place they reach?",7,1973-arab-producers-cut-oil-supplies,October 1973,Jobs in the Gulf
+people,Why Indians live everywhere,"When people move, who gains: the place they leave or the place they reach?",8,1990-iraq-invades-kuwait,August 1990,A rescue by air
+people,Why Indians live everywhere,"When people move, who gains: the place they leave or the place they reach?",9,1996-world-repairs-computers-year-2000,1996 to 1999,Engineers for a deadline
+people,Why Indians live everywhere,"When people move, who gains: the place they leave or the place they reach?",10,2016-britain-votes-leave-european-union,June 2016,New rules in Britain
+food,What changed on the Indian plate,Is a full harvest the same as a full stomach?,1,1492-columbus-crosses-atlantic,1492,Chilli and potato
+food,What changed on the Indian plate,Is a full harvest the same as a full stomach?,2,1810-nicolas-appert-publishes-food-preserving,1810,Food in a tin
+food,What changed on the Indian plate,Is a full harvest the same as a full stomach?,3,1867-powdered-milk-enters-commercial-use,1867,Milk as powder
+food,What changed on the Indian plate,Is a full harvest the same as a full stomach?,4,1876-strong-el-nino-brings-drought,1876,Drought and grain on the move
+food,What changed on the Indian plate,Is a full harvest the same as a full stomach?,5,1901-chemists-learn-harden-vegetable-oil,1901 to 1903,A tin of yellow fat
+food,What changed on the Indian plate,Is a full harvest the same as a full stomach?,6,1909-fritz-haber-makes-ammonia-air,1909,Fertiliser from air
+food,What changed on the Indian plate,Is a full harvest the same as a full stomach?,7,1917-ford-mass-produces-farm-tractor,1917,A tractor for the many
+food,What changed on the Indian plate,Is a full harvest the same as a full stomach?,8,1942-japan-takes-rangoon,March 1942,A famine in wartime
+food,What changed on the Indian plate,Is a full harvest the same as a full stomach?,9,1954-united-states-passes-public-law,July 1954,Wheat that comes by ship
+food,What changed on the Indian plate,Is a full harvest the same as a full stomach?,10,1965-mexico-dwarf-wheat-offered-world,1963 to 1966,Wheat that grows at home
+rockets,Technology that others would not sell,Does refusal hold a country back or push it forward?,1,1780-mysore-fires-iron-cased-rockets,1780s to 1799,Iron rockets in Mysore
+rockets,Technology that others would not sell,Does refusal hold a country back or push it forward?,2,1945-atomic-bombs-dropped-japan,1945,A bomb and a new science
+rockets,Technology that others would not sell,Does refusal hold a country back or push it forward?,3,1954-soviet-union-makes-electricity-nuclear,1954,Power from the atom
+rockets,Technology that others would not sell,Does refusal hold a country back or push it forward?,4,1957-sputnik-opens-space-age,1957,A satellite
+rockets,Technology that others would not sell,Does refusal hold a country back or push it forward?,5,1974-india-nuclear-test-leads-nuclear,May 1974,A test and a closed door
+rockets,Technology that others would not sell,Does refusal hold a country back or push it forward?,6,1978-united-states-launches-gps-satellite,February 1978,A map in the sky
+rockets,Technology that others would not sell,Does refusal hold a country back or push it forward?,7,1992-united-states-sanctions-isro-russia,May 1992,An engine not for sale
+rockets,Technology that others would not sell,Does refusal hold a country back or push it forward?,8,1998-india-nuclear-tests-bring-sanctions,May 1998,A second test
+rockets,Technology that others would not sell,Does refusal hold a country back or push it forward?,9,2015-spacex-lands-used-rocket,December 2015,Rockets that land
+chips,"Designed in India, made elsewhere",Why is it easier to design a chip than to make one?,1,1947-bell-labs-builds-transistor,December 1947,A switch
+chips,"Designed in India, made elsewhere",Why is it easier to design a chip than to make one?,2,1959-integrated-circuit-invented,1958 to 1959,Many switches on one chip
+chips,"Designed in India, made elsewhere",Why is it easier to design a chip than to make one?,3,1971-intel-sells-first-microprocessor,November 1971,A computer on one chip
+chips,"Designed in India, made elsewhere",Why is it easier to design a chip than to make one?,4,1985-texas-instruments-sets-up-bangalore,1985,A design office in Bangalore
+chips,"Designed in India, made elsewhere",Why is it easier to design a chip than to make one?,5,1987-tsmc-starts-making-others-chips,February 1987,A factory for hire
+chips,"Designed in India, made elsewhere",Why is it easier to design a chip than to make one?,6,2001-china-joins-world-trade-organization,December 2001,A new workshop for the world
+chips,"Designed in India, made elsewhere",Why is it easier to design a chip than to make one?,7,2018-united-states-china-begin-tariff,2018,Factories that move
+chips,"Designed in India, made elsewhere",Why is it easier to design a chip than to make one?,8,2021-chip-shortage-and-blocked-suez,2020 to 2022,A shortage
+chemistry,"Colour, plastic and clean air",Who pays when an old material is replaced?,1,1856-william-perkin-makes-mauve-first,1856,A purple dye
+chemistry,"Colour, plastic and clean air",Who pays when an old material is replaced?,2,1907-leo-baekeland-makes-bakelite-fully,1907,A plastic that needs no insect
+chemistry,"Colour, plastic and clean air",Who pays when an old material is replaced?,3,1939-ddt-found-kill-insects,1939,A powder against mosquitoes
+chemistry,"Colour, plastic and clean air",Who pays when an old material is replaced?,4,1972-united-nations-holds-its-environment,1972,A meeting on the environment
+chemistry,"Colour, plastic and clean air",Who pays when an old material is replaced?,5,1984-gas-leaks-union-carbide-plant,December 1984,A night in Bhopal
+chemistry,"Colour, plastic and clean air",Who pays when an old material is replaced?,6,1987-montreal-protocol-starts-phasing-out,1987,A gas that must go
+chemistry,"Colour, plastic and clean air",Who pays when an old material is replaced?,7,1997-kyoto-protocol-puts-price-carbon,1997,A price on carbon
+chemistry,"Colour, plastic and clean air",Who pays when an old material is replaced?,8,2015-paris-climate-agreement,December 2015,A promise by all
+chemistry,"Colour, plastic and clean air",Who pays when an old material is replaced?,9,2023-europe-starts-carbon-border-charge,October 2023,A charge at the border
+sea,Narrow seas and long ways round,What happens to India when one passage closes?,1,bce2000-mesopotamian-cities-trade-sea-dilmun,c. 2300 BCE,Beads that cross the sea to Ur
+sea,Narrow seas and long ways round,What happens to India when one passage closes?,2,bce50-greek-roman-pilots-sail-directly,1st century BCE,A wind that carries ships to India
+sea,Narrow seas and long ways round,What happens to India when one passage closes?,3,1494-spain-portugal-sign-treaty-tordesillas,7 June 1494,A treaty that divides the sea
+sea,Narrow seas and long ways round,What happens to India when one passage closes?,4,1498-vasco-da-gama-reaches-calicut,1498,A route round Africa
+sea,Narrow seas and long ways round,What happens to India when one passage closes?,5,1759-john-harrison-finishes-h4-sea,1759,A clock that finds the way
+sea,Narrow seas and long ways round,What happens to India when one passage closes?,6,1869-suez-canal-opens,17 November 1869,A canal
+sea,Narrow seas and long ways round,What happens to India when one passage closes?,7,1956-container-ship-ideal-x-sails,26 April 1956,A steel box
+sea,Narrow seas and long ways round,What happens to India when one passage closes?,8,1967-war-closes-suez-canal-eight,June 1967,The canal shut
+sea,Narrow seas and long ways round,What happens to India when one passage closes?,9,2023-red-sea-attacks-divert-ships,October 2023,Ships sent round Africa again
+sea,Narrow seas and long ways round,What happens to India when one passage closes?,10,2026-war-iran-closes-strait-hormuz,February 2026,A second passage shut
+power,"Coal, current and sunlight","What does cheap energy cost, and who pays?",1,1776-watt-boulton-sell-practical-steam,1776,Steam from Raniganj coal
+power,"Coal, current and sunlight","What does cheap energy cost, and who pays?",2,1879-swan-edison-bring-electric-light,1879 to 1882,Light in Calcutta
+power,"Coal, current and sunlight","What does cheap energy cost, and who pays?",3,1892-rudolf-diesel-patents-his-engine,1892,Engines on the farm
+power,"Coal, current and sunlight","What does cheap energy cost, and who pays?",4,1902-willis-carrier-designs-air-conditioning,July 1902,Cool air for sale
+power,"Coal, current and sunlight","What does cheap energy cost, and who pays?",5,1954-soviet-union-makes-electricity-nuclear,1954,Power from the atom
+power,"Coal, current and sunlight","What does cheap energy cost, and who pays?",6,1954-silicon-solar-cells-become-practical,1954,Power from the sun
+power,"Coal, current and sunlight","What does cheap energy cost, and who pays?",7,1991-sony-sells-lithium-ion-battery,1991,Power you can carry
+power,"Coal, current and sunlight","What does cheap energy cost, and who pays?",8,2011-fukushima-nuclear-accident,11 March 2011,An accident in Japan
+state,"How the state learned to count, tax and connect",Is a rule brought from abroad still foreign after a hundred years?,1,1795-revolutionary-france-creates-metric-system,1795,One measure for all
+state,"How the state learned to count, tax and connect",Is a rule brought from abroad still foreign after a hundred years?,2,1798-britain-general-income-tax,1798,A tax on income
+state,"How the state learned to count, tax and connect",Is a rule brought from abroad still foreign after a hundred years?,3,1840-britain-issues-postage-stamp,1840,One price for a letter
+state,"How the state learned to count, tax and connect",Is a rule brought from abroad still foreign after a hundred years?,4,1855-britain-fills-civil-service-posts,1855,An open examination
+state,"How the state learned to count, tax and connect",Is a rule brought from abroad still foreign after a hundred years?,5,1858-william-herschel-starts-using-fingerprints,1858,A finger on paper
+state,"How the state learned to count, tax and connect",Is a rule brought from abroad still foreign after a hundred years?,6,1884-nations-agree-greenwich-as-prime,1884,One time for the country
+state,"How the state learned to count, tax and connect",Is a rule brought from abroad still foreign after a hundred years?,7,1893-new-zealand-gives-women-vote,1893,A vote for every adult
+state,"How the state learned to count, tax and connect",Is a rule brought from abroad still foreign after a hundred years?,8,1954-france-value-added-tax,1954,A tax on each step
+state,"How the state learned to count, tax and connect",Is a rule brought from abroad still foreign after a hundred years?,9,1988-basel-accord-sets-bank-capital-rule,July 1988,A rule for banks
+tea,How tea reached the Indian cup,Who paid for a cheap cup of tea?,1,1773-boston-tea-party,1773,A tea company in debt
+tea,How tea reached the Indian cup,Who paid for a cheap cup of tea?,2,1833-east-india-company-loses-monopoly,1833,A search for tea outside China
+tea,How tea reached the Indian cup,Who paid for a cheap cup of tea?,3,1834-britain-abolishes-slavery-colonies,1834,Labour on contract
+tea,How tea reached the Indian cup,Who paid for a cheap cup of tea?,4,1839-first-opium-war,1839 to 1842,Opium sold to pay for tea
+tea,How tea reached the Indian cup,Who paid for a cheap cup of tea?,5,1867-coffee-rust-reported-ceylon,1867,A rival island
+moscow,The customer in Moscow,What happens to a small factory when its biggest buyer is a country?,1,1917-russian-revolution,1917,A revolution that India studies
+moscow,The customer in Moscow,What happens to a small factory when its biggest buyer is a country?,2,1953-soviet-union-trades-in-rupees,December 1953,Trade without dollars
+moscow,The customer in Moscow,What happens to a small factory when its biggest buyer is a country?,3,1954-soviet-union-makes-electricity-nuclear,1954,Nuclear power as a state project
+moscow,The customer in Moscow,What happens to a small factory when its biggest buyer is a country?,4,1991-soviet-union-breaks-up,December 1991,A customer that disappears
+moscow,The customer in Moscow,What happens to a small factory when its biggest buyer is a country?,5,1992-united-states-sanctions-isro-russia,May 1992,An engine that comes without its drawings
+moscow,The customer in Moscow,What happens to a small factory when its biggest buyer is a country?,6,2022-russia-invades-ukraine,February 2022,Cheap oil with a price attached
