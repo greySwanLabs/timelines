@@ -163,3 +163,23 @@ test('Task 7: numbers pathway links to its collection, others do not', async ({ 
   await expect(link).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
 });
+
+test('Task 9: matching pathways link back to their Play order rounds', async ({ request }) => {
+  const mapping = JSON.parse(fs.readFileSync('data/order-round-links.json', 'utf8'));
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const pathUrls = (sitemap.match(/https:\/\/timelines\.thebizdom\.in\/path\/[a-z-]+\//g) || []);
+  const seenRoundUrls = new Set();
+  for (const u of pathUrls) {
+    const slug = new URL(u).pathname.split('/').filter(Boolean).pop();
+    const html = await (await request.get(new URL(u).pathname)).text();
+    if (mapping[slug]) {
+      for (const item of mapping[slug]) {
+        expect(html, `${slug} links ${item.id}`).toContain(`href="${item.url}"`);
+        seenRoundUrls.add(item.url);
+      }
+    } else {
+      expect(html, `${slug} should not link order rounds`).not.toContain('class="path-order-links"');
+    }
+  }
+  expect(seenRoundUrls.size).toBe(23);
+});
